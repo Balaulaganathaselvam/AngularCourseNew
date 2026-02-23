@@ -1,28 +1,27 @@
-import { NgModule, provideBrowserGlobalErrorListeners } from '@angular/core';
-import { BrowserModule, provideClientHydration, withEventReplay } from '@angular/platform-browser';
-import { FormsModule } from '@angular/forms';
+import { NgModule } from '@angular/core';
+import { BrowserModule } from '@angular/platform-browser';
+
 import { AppRoutingModule } from './app-routing-module';
 import { App } from './app';
-import {MatInputModule} from '@angular/material/input';
+import { PostCreateComponent } from './post/posts-create/post-create.component';
+import { HeaderComponent } from './header/header.component';
+import { PostListComponent } from './post/posts-list/post-list.component';
 
-import { PostCreateComponent } from './post/post-create/post-create.component';
+
+
 @NgModule({
   declarations: [
     App
+    
   ],
   imports: [
     BrowserModule,
     AppRoutingModule,
     PostCreateComponent,
-    FormsModule,
-    MatInputModule
-
-    
+    HeaderComponent,
+    PostListComponent
   ],
-  providers: [
-    provideBrowserGlobalErrorListeners(),
-    provideClientHydration(withEventReplay())
-  ],
+  providers: [],
   bootstrap: [App]
 })
-export class AppModule { }
+export class AppModule {}
